@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — FraudShield Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :where(body) { background-color: #F8FAFC; color: #0F172A; }
+    :where(body > header > p, body > section > p) { color: #475569; }
+  </style>
+</head>
+<body class="p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-gutter-xl">
+    <h1 class="font-headline text-headline-lg mb-gutter-xs">Badge</h1>
+    <p class="font-body text-body-md">
+      Strict semantic risk badges (Legitimate, Review, Block) and subtle environment/status pills. Risk badges always pair color with an icon and text label.
+    </p>
+  </header>
+
+  <section class="mb-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-2xs">Risk Level Badges (Legitimate / Review / Block)</h2>
+    <p class="font-body text-body-sm mb-gutter-md">
+      Green, amber, and red are reserved strictly for risk levels and always paired with their text label.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: badge-legitimate -->
+      <span
+        data-component-id="badge-legitimate"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs bg-light-legitimate-container dark:bg-dark-legitimate-container text-light-on-legitimate-container dark:text-dark-on-legitimate-container"
+      >
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Legitimate</span>
+      </span>
+
+      <!-- COMPONENT: badge-review -->
+      <span
+        data-component-id="badge-review"
+        data-component-type="badge"
+        data-component-variant="warning"
+        role="status"
+        class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs bg-light-review-container dark:bg-dark-review-container text-light-on-review-container dark:text-dark-on-review-container"
+      >
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+      </span>
+
+      <!-- COMPONENT: badge-block -->
+      <span
+        data-component-id="badge-block"
+        data-component-type="badge"
+        data-component-variant="error"
+        role="status"
+        class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs bg-light-block-container dark:bg-dark-block-container text-light-on-block-container dark:text-dark-on-block-container"
+      >
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">block</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Block</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-2xs">status (Simulated Data Pill)</h2>
+    <p class="font-body text-body-sm mb-gutter-md">
+      Subtle, non-alarming neutral pill indicating the application is running on simulated data.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: badge-status -->
+      <span
+        data-component-id="badge-status"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant"
+      >
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">science</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Simulated Data</span>
+      </span>
+    </div>
+  </section>
+
+</body>
+</html>

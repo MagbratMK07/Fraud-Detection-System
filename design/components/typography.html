@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography — FraudShield Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :where(body) { background-color: #F8FAFC; color: #0F172A; }
+    :where(body > header > p, body > section > p) { color: #475569; }
+  </style>
+</head>
+<body class="p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-gutter-xl">
+    <h1 class="font-headline text-headline-lg mb-gutter-xs">Typography</h1>
+    <p class="font-body text-body-md">
+      Red Hat Text for KPI numerals and headings, Instrument Sans for dense UI copy, and Spline Sans Mono for tabular IDs, timestamps, and scores.
+    </p>
+  </header>
+
+  <section class="mb-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-2xs">display</h2>
+    <p class="font-body text-body-sm mb-gutter-md">
+      Use display-md for primary KPI figures and headline-lg for page titles.
+    </p>
+    <div class="flex flex-col gap-gutter-sm">
+      <!-- COMPONENT: typography-display -->
+      <h1
+        data-component-id="typography-display"
+        data-component-type="typography"
+        data-component-variant="display"
+        data-design-text-token="display-md"
+        class="font-display text-display-md text-light-on-surface dark:text-dark-on-surface tabular-nums"
+      >142,890</h1>
+    </div>
+  </section>
+
+  <section class="mb-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-2xs">body</h2>
+    <p class="font-body text-body-sm mb-gutter-md">
+      Use body-md for standard interface copy and body-sm for dense table cells and risk reason previews.
+    </p>
+    <div class="flex flex-col gap-gutter-sm">
+      <!-- COMPONENT: typography-body -->
+      <p
+        data-component-id="typography-body"
+        data-component-type="typography"
+        data-component-variant="body"
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface"
+      >Velocity threshold exceeded across 3 issuers within 90 seconds.</p>
+    </div>
+  </section>
+
+  <section class="mb-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-2xs">label</h2>
+    <p class="font-body text-body-sm mb-gutter-md">
+      Use label-md for table headers and form labels, and mono-sm for masked entity IDs and timestamps.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-lg">
+      <!-- COMPONENT: typography-label -->
+      <span
+        data-component-id="typography-label"
+        data-component-type="typography"
+        data-component-variant="label"
+        data-design-text-token="label-md"
+        class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >Masked Entity ID</span>
+
+      <!-- COMPONENT: typography-mono -->
+      <span
+        data-component-id="typography-mono"
+        data-component-type="typography"
+        data-component-variant="mono"
+        data-design-text-token="mono-sm"
+        class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"
+      >CARD •••• 4821</span>
+    </div>
+  </section>
+
+</body>
+</html>

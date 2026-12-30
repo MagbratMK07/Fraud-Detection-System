@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — FraudShield Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :where(body) { background-color: #F8FAFC; color: #0F172A; }
+    :where(body > header > p, body > section > p) { color: #475569; }
+  </style>
+</head>
+<body class="p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-gutter-xl">
+    <h1 class="font-headline text-headline-lg mb-gutter-xs">Button</h1>
+    <p class="font-body text-body-md">
+      Interactive action triggers for primary analyst decisions, stream playback controls, and compact toolbar commands.
+    </p>
+  </header>
+
+  <section class="mb-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-2xs">primary &amp; secondary</h2>
+    <p class="font-body text-body-sm mb-gutter-md">
+      Use primary for the main action on a view (e.g., Sign in to Console, Start Stream). Use secondary for supporting toolbar actions (e.g., Pause, Reset, Export CSV).
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-primary -->
+      <button
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-accent text-on-accent font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
+      >
+        <span data-design-text-token="label-lg">Sign in to Console</span>
+      </button>
+
+      <!-- COMPONENT: button-secondary -->
+      <button
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
+      >
+        <span data-design-text-token="label-lg">Reset Stream</span>
+      </button>
+
+      <!-- COMPONENT: button-primary-disabled -->
+      <button
+        data-component-id="button-primary-disabled"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        disabled
+        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-accent text-on-accent font-body text-label-lg opacity-45 cursor-not-allowed"
+      >
+        <span data-design-text-token="label-lg">Disabled</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-2xs">icon</h2>
+    <p class="font-body text-body-sm mb-gutter-md">
+      Compact icon-only button for theme switching, sidebar collapse, and row inspection. Always requires an aria-label.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Toggle theme"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-2xs">with-icon</h2>
+    <p class="font-body text-body-sm mb-gutter-md">
+      Action button paired with a leading Material Symbol for stream controls (Start, Pause, Reset) and exports.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-accent text-on-accent font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="label-lg">Start Stream</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

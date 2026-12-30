@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FraudShield — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Collapsible Left Sidebar -->
+    <aside id="sidebar" class="min-h-screen w-60 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between transition-colors duration-state-change">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-14 px-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-xs overflow-hidden">
+            <div class="w-7 h-7 rounded-sm bg-accent text-on-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_lock</span>
+            </div>
+            <span data-sidebar-label data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">FraudShield</span>
+          </div>
+          <button
+            id="sidebar-toggle"
+            type="button"
+            aria-label="Collapse sidebar"
+            class="p-gutter-2xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
+          >
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Console navigation" class="p-gutter-xs flex flex-col gap-gutter-2xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#live-monitor" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sensors</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Live Monitor</span>
+          </a>
+          <a href="#alerts-queue" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">notifications_active</span>
+              <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Alerts Queue</span>
+            </div>
+            <span data-sidebar-label data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-2xs rounded-xs bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface tabular-nums">24</span>
+          </a>
+          <a href="#check-event" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">fact_check</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Check Event</span>
+          </a>
+          <a href="#csv-upload" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">upload_file</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">CSV Upload</span>
+          </a>
+          <a href="#history" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">history</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">History</span>
+          </a>
+          <a href="#model-performance" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">model_training</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Model Performance</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-2xs">
+        <span data-sidebar-label data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rule Engine v4.12 · ML v3.8</span>
+        <span data-sidebar-label data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Simulated Data Active</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Utility Bar -->
+      <header class="sticky top-0 z-20 h-14 px-gutter-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <!-- Domain Filter Pills -->
+        <div class="flex items-center gap-gutter-2xs overflow-x-auto" role="group" aria-label="Fraud domain filter">
+          <button type="button" data-domain-pill="all" class="px-gutter-sm py-gutter-2xs rounded-full bg-accent text-on-accent font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">All Domains</span>
+          </button>
+          <button type="button" data-domain-pill="card" class="px-gutter-sm py-gutter-2xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Card</span>
+          </button>
+          <button type="button" data-domain-pill="upi" class="px-gutter-sm py-gutter-2xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Bank Transfer/UPI</span>
+          </button>
+          <button type="button" data-domain-pill="ecom" class="px-gutter-sm py-gutter-2xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">E-commerce</span>
+          </button>
+          <button type="button" data-domain-pill="ato" class="px-gutter-sm py-gutter-2xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Account Takeover</span>
+          </button>
+          <button type="button" data-domain-pill="custom" class="px-gutter-sm py-gutter-2xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Custom</span>
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <select aria-label="Time range" class="px-gutter-sm py-gutter-2xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md focus:border-accent focus:ring-1 focus:ring-accent">
+            <option value="24h" selected>Last 24 Hours</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+          </select>
+
+          <!-- COMPONENT: badge-status -->
+          <span
+            data-component-id="badge-status"
+            data-component-type="badge"
+            data-component-variant="status"
+            role="status"
+            class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant"
+          >
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">science</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Simulated Data</span>
+          </span>
+
+          <!-- COMPONENT: button-icon -->
+          <button
+            id="theme-toggle"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Toggle dark and light theme"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
+          >
+            <span id="theme-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">light_mode</span>
+          </button>
+
+          <!-- User Role Badge -->
+          <div class="flex items-center gap-gutter-xs pl-gutter-xs border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">AS</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-none">A. Sharma</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Analyst</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Page Title & Admin Role Gate Badge -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Admin Console &amp; Settings</h1>
+            <span class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin Only</span>
+            </span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Changes apply across all scoring workers and are recorded in the audit log.</span>
+        </div>
+
+        <!-- Section A: Per-Domain Risk Thresholds & Rule Weights -->
+        <article class="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-2xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Per-Domain Risk Thresholds &amp; Rule Weights</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Configure review/block cutoffs and rule-engine blend weights for all 5 fraud domains.</span>
+            </div>
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-accent text-on-accent font-body text-label-lg hover:opacity-90"
+            >
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Save Thresholds</span>
+            </button>
+          </header>
+
+          <div class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Fraud Domain</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">review_threshold</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">block_threshold</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">rule_weight</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Model Version</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <tr>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Payment &amp; Card</span></td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.55" aria-label="Card review threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.55" aria-label="Card review threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Card block threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.85" aria-label="Card block threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.30" aria-label="Card rule weight" class="w-24 accent-accent">
+                      <input type="text" value="0.30" aria-label="Card rule weight value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">card-xgb-v1.0.0</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Bank Transfer / UPI</span></td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.50" aria-label="UPI review threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.50" aria-label="UPI review threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.80" aria-label="UPI block threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.80" aria-label="UPI block threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.35" aria-label="UPI rule weight" class="w-24 accent-accent">
+                      <input type="text" value="0.35" aria-label="UPI rule weight value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">upi-xgb-v1.2.1</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">E-commerce Order</span></td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.60" aria-label="E-commerce review threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.60" aria-label="E-commerce review threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.85" aria-label="E-commerce block threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.85" aria-label="E-commerce block threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.25" aria-label="E-commerce rule weight" class="w-24 accent-accent">
+                      <input type="text" value="0.25" aria-label="E-commerce rule weight value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ecom-rf-v2.0.4</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Account Takeover / Login</span></td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.50" aria-label="ATO review threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.50" aria-label="ATO review threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.75" aria-label="ATO block threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.75" aria-label="ATO block threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.40" aria-label="ATO rule weight" class="w-24 accent-accent">
+                      <input type="text" value="0.40" aria-label="ATO rule weight value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ato-xgb-v1.1.0</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Generic / Custom CSV</span></td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.55" aria-label="Custom review threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.55" aria-label="Custom review threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Custom block threshold" class="w-24 accent-accent">
+                      <input type="text" value="0.85" aria-label="Custom block threshold value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <input type="range" min="0" max="1" step="0.05" value="0.20" aria-label="Custom rule weight" class="w-24 accent-accent">
+                      <input type="text" value="0.20" aria-label="Custom rule weight value" class="w-16 px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums text-right">
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">custom-xgb-v0.9.2</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Section B: User Management Table -->
+        <article class="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-2xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">User Management</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Manage analyst and administrator console access.</span>
+            </div>
+            <button
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              type="button"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"
+            >
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-md">+ Add User</span>
+            </button>
+          </header>
+
+          <div class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Username</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Full Name</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Email</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Role</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Last Login</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Action</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <tr>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">a.sharma</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Ananya Sharma</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">a.sharma@fraudshield.internal</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Analyst</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-legitimate dark:text-dark-legitimate">Active</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-30 14:05</span></td>
+                  <td class="px-gutter-sm py-gutter-xs text-right"><button type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Edit Role</button></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">r.kulkarni</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Rohan Kulkarni</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">r.kulkarni@fraudshield.internal</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Admin</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-legitimate dark:text-dark-legitimate">Active</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-30 11:42</span></td>
+                  <td class="px-gutter-sm py-gutter-xs text-right"><button type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Edit Role</button></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">m.chen</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Mei Chen</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">m.chen@fraudshield.internal</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Analyst</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Disabled</span></td>
+                  <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-11-19 09:18</span></td>
+                  <td class="px-gutter-sm py-gutter-xs text-right"><button type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Enable</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Section C: Recent Audit Log Strip -->
+        <article class="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Audit Log</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Immutable append-only trail</span>
+          </header>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="py-gutter-xs pr-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Timestamp</span></th>
+                  <th scope="col" class="py-gutter-xs px-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Actor</span></th>
+                  <th scope="col" class="py-gutter-xs px-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Domain</span></th>
+                  <th scope="col" class="py-gutter-xs px-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Action</span></th>
+                  <th scope="col" class="py-gutter-xs pl-gutter-sm text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Target ID</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <tr>
+                  <td class="py-gutter-xs pr-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:19:02</span></td>
+                  <td class="py-gutter-xs px-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">r.kulkarni</span></td>
+                  <td class="py-gutter-xs px-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Account Takeover</span></td>
+                  <td class="py-gutter-xs px-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Updated block_threshold (0.80 → 0.75)</span></td>
+                  <td class="py-gutter-xs pl-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">CFG-ATO-04</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-xs pr-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">13:48:15</span></td>
+                  <td class="py-gutter-xs px-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">r.kulkarni</span></td>
+                  <td class="py-gutter-xs px-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">System</span></td>
+                  <td class="py-gutter-xs px-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Disabled inactive analyst account</span></td>
+                  <td class="py-gutter-xs pl-gutter-sm text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">m.chen</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      themeBtn.addEventListener('click', function () {
+        var isDark = html.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      var sidebar = document.getElementById('sidebar');
+      var sidebarToggle = document.getElementById('sidebar-toggle');
+      var labels = document.querySelectorAll('[data-sidebar-label]');
+      sidebarToggle.addEventListener('click', function () {
+        var collapsed = sidebar.classList.toggle('w-16');
+        sidebar.classList.toggle('w-60', !collapsed);
+        labels.forEach(function (el) { el.hidden = collapsed; });
+      });
+
+      var domainPills = document.querySelectorAll('[data-domain-pill]');
+      domainPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          domainPills.forEach(function (p) {
+            if (p === pill) {
+              p.className = 'px-gutter-sm py-gutter-2xs rounded-full bg-accent text-on-accent font-label text-label-md whitespace-nowrap';
+            } else {
+              p.className = 'px-gutter-sm py-gutter-2xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md whitespace-nowrap';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

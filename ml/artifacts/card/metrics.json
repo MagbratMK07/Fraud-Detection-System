@@ -1,0 +1,825 @@
+{
+  "fraud_domain": "card",
+  "version": "card-xgb-v2.0.0",
+  "algorithm": "xgboost",
+  "winner_label": "XGBoost (depth=7, lr=0.06)",
+  "trained_at": "2026-12-30T10:08:18.210002+00:00",
+  "train_rows": 1037340,
+  "val_rows": 259335,
+  "val_fit_rows": 129667,
+  "val_eval_rows": 129668,
+  "test_rows": 555719,
+  "train_fraud_rate": 0.005753,
+  "val_fraud_rate": 0.005931,
+  "test_fraud_rate": 0.00386,
+  "recommended_review_threshold": 0.3,
+  "recommended_block_threshold": 0.75,
+  "val_metrics": {
+    "threshold": 0.85,
+    "precision": 0.8829,
+    "recall": 0.9504,
+    "f1": 0.9154,
+    "pr_auc": 0.9758,
+    "roc_auc": 0.9997,
+    "confusion_matrix": {
+      "tn": 128872,
+      "fp": 89,
+      "fn": 35,
+      "tp": 671
+    }
+  },
+  "val_thresholds": {
+    "duration_days": 50.04,
+    "pr_auc": 0.9786,
+    "roc_auc": 0.9995,
+    "review_threshold": 0.3,
+    "block_threshold": 0.75,
+    "block_tier": {
+      "threshold": 0.75,
+      "precision": 0.9814,
+      "recall": 0.8882,
+      "f1": 0.9325,
+      "alerts_total": 753,
+      "daily_alert_volume": 15.05,
+      "confusion_matrix": {
+        "tn": 128822,
+        "fp": 14,
+        "fn": 93,
+        "tp": 739
+      }
+    },
+    "flagged_tier": {
+      "threshold": 0.3,
+      "precision": 0.9198,
+      "recall": 0.9507,
+      "f1": 0.935,
+      "alerts_total": 860,
+      "daily_alert_volume": 17.18,
+      "confusion_matrix": {
+        "tn": 128767,
+        "fp": 69,
+        "fn": 41,
+        "tp": 791
+      }
+    },
+    "review_only_band": {
+      "count": 107,
+      "fraud_caught": 52,
+      "precision_in_band": 0.486,
+      "daily_alert_volume": 2.14
+    }
+  },
+  "val_calibration": {
+    "selected_method": "sigmoid",
+    "validation_eval_comparison": {
+      "uncalibrated": {
+        "brier_score": 0.001846,
+        "ece": 0.004121,
+        "bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 127829,
+            "mean_pred": 0.0014,
+            "empirical_rate": 0.0001,
+            "abs_gap": 0.0013
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 375,
+            "mean_pred": 0.1369,
+            "empirical_rate": 0.0053,
+            "abs_gap": 0.1316
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 177,
+            "mean_pred": 0.2434,
+            "empirical_rate": 0.0226,
+            "abs_gap": 0.2208
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 108,
+            "mean_pred": 0.3501,
+            "empirical_rate": 0.0185,
+            "abs_gap": 0.3316
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 74,
+            "mean_pred": 0.4535,
+            "empirical_rate": 0.0135,
+            "abs_gap": 0.44
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 68,
+            "mean_pred": 0.5494,
+            "empirical_rate": 0.0294,
+            "abs_gap": 0.5199
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 63,
+            "mean_pred": 0.65,
+            "empirical_rate": 0.0794,
+            "abs_gap": 0.5706
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 59,
+            "mean_pred": 0.7548,
+            "empirical_rate": 0.1017,
+            "abs_gap": 0.6531
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 52,
+            "mean_pred": 0.855,
+            "empirical_rate": 0.1154,
+            "abs_gap": 0.7396
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 863,
+            "mean_pred": 0.9927,
+            "empirical_rate": 0.9189,
+            "abs_gap": 0.0738
+          }
+        ],
+        "near_80_bucket": {
+          "range": [
+            0.7,
+            0.9
+          ],
+          "count": 111,
+          "mean_pred": 0.8017,
+          "empirical_rate": 0.1081
+        }
+      },
+      "isotonic": {
+        "brier_score": 0.000599,
+        "ece": 0.00022,
+        "bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 128755,
+            "mean_pred": 0.0002,
+            "empirical_rate": 0.0003,
+            "abs_gap": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 71,
+            "mean_pred": 0.1466,
+            "empirical_rate": 0.2113,
+            "abs_gap": 0.0646
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 32,
+            "mean_pred": 0.4341,
+            "empirical_rate": 0.2188,
+            "abs_gap": 0.2154
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 22,
+            "mean_pred": 0.5237,
+            "empirical_rate": 0.5,
+            "abs_gap": 0.0237
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 60,
+            "mean_pred": 0.6154,
+            "empirical_rate": 0.8167,
+            "abs_gap": 0.2013
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 1,
+            "mean_pred": 0.726,
+            "empirical_rate": 1.0,
+            "abs_gap": 0.274
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 47,
+            "mean_pred": 0.8782,
+            "empirical_rate": 0.8723,
+            "abs_gap": 0.0059
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 680,
+            "mean_pred": 0.9943,
+            "empirical_rate": 0.9926,
+            "abs_gap": 0.0016
+          }
+        ],
+        "near_80_bucket": {
+          "range": [
+            0.7,
+            0.9
+          ],
+          "count": 48,
+          "mean_pred": 0.875,
+          "empirical_rate": 0.875
+        }
+      },
+      "sigmoid": {
+        "brier_score": 0.000575,
+        "ece": 0.000223,
+        "bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 128705,
+            "mean_pred": 0.0002,
+            "empirical_rate": 0.0002,
+            "abs_gap": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 72,
+            "mean_pred": 0.138,
+            "empirical_rate": 0.1389,
+            "abs_gap": 0.0009
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 31,
+            "mean_pred": 0.2452,
+            "empirical_rate": 0.129,
+            "abs_gap": 0.1162
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 24,
+            "mean_pred": 0.3438,
+            "empirical_rate": 0.375,
+            "abs_gap": 0.0312
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 29,
+            "mean_pred": 0.4408,
+            "empirical_rate": 0.2069,
+            "abs_gap": 0.2339
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 17,
+            "mean_pred": 0.556,
+            "empirical_rate": 0.4706,
+            "abs_gap": 0.0854
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 24,
+            "mean_pred": 0.6488,
+            "empirical_rate": 0.75,
+            "abs_gap": 0.1012
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 34,
+            "mean_pred": 0.7568,
+            "empirical_rate": 0.9118,
+            "abs_gap": 0.1549
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 46,
+            "mean_pred": 0.8564,
+            "empirical_rate": 0.8261,
+            "abs_gap": 0.0303
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 686,
+            "mean_pred": 0.9859,
+            "empirical_rate": 0.9927,
+            "abs_gap": 0.0068
+          }
+        ],
+        "near_80_bucket": {
+          "range": [
+            0.7,
+            0.9
+          ],
+          "count": 80,
+          "mean_pred": 0.8141,
+          "empirical_rate": 0.8625
+        }
+      }
+    }
+  },
+  "val_money_impact": {
+    "total_fraud_value": 453321.66,
+    "total_genuine_value": 8710253.13,
+    "fraud_value_caught_block": 423003.37,
+    "fraud_value_caught_block_share": 0.9331,
+    "fraud_value_caught_flagged": 444218.32,
+    "fraud_value_caught_flagged_share": 0.9799,
+    "fraud_value_missed": 9103.34,
+    "fraud_value_missed_share": 0.0201,
+    "genuine_value_wrongly_blocked": 10023.75,
+    "genuine_value_wrongly_reviewed": 22989.39,
+    "genuine_value_wrongly_flagged_total": 33013.14,
+    "genuine_value_wrongly_flagged_share": 0.00379
+  },
+  "test_metrics": {
+    "threshold": 0.75,
+    "review_threshold": 0.3,
+    "block_threshold": 0.75,
+    "precision": 0.9672,
+    "recall": 0.8531,
+    "f1": 0.9066,
+    "pr_auc": 0.9629,
+    "roc_auc": 0.9993,
+    "confusion_matrix": {
+      "tn": 553512,
+      "fp": 62,
+      "fn": 315,
+      "tp": 1830
+    },
+    "flagged_tier": {
+      "threshold": 0.3,
+      "precision": 0.883,
+      "recall": 0.9287,
+      "f1": 0.9052,
+      "alerts_total": 2256,
+      "daily_alert_volume": 11.66,
+      "confusion_matrix": {
+        "tn": 553310,
+        "fp": 264,
+        "fn": 153,
+        "tp": 1992
+      }
+    },
+    "block_tier": {
+      "threshold": 0.75,
+      "precision": 0.9672,
+      "recall": 0.8531,
+      "f1": 0.9066,
+      "alerts_total": 1892,
+      "daily_alert_volume": 9.78,
+      "confusion_matrix": {
+        "tn": 553512,
+        "fp": 62,
+        "fn": 315,
+        "tp": 1830
+      }
+    },
+    "review_only_band": {
+      "count": 364,
+      "fraud_caught": 162,
+      "precision_in_band": 0.4451,
+      "daily_alert_volume": 1.88
+    },
+    "duration_days": 193.49
+  },
+  "test_calibration": {
+    "method": "sigmoid",
+    "uncalibrated": {
+      "brier_score": 0.001678,
+      "ece": 0.003876,
+      "bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 549525,
+          "mean_pred": 0.0013,
+          "empirical_rate": 0.0001,
+          "abs_gap": 0.0013
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 1546,
+          "mean_pred": 0.1411,
+          "empirical_rate": 0.0091,
+          "abs_gap": 0.1321
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 709,
+          "mean_pred": 0.2443,
+          "empirical_rate": 0.0113,
+          "abs_gap": 0.233
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 433,
+          "mean_pred": 0.3466,
+          "empirical_rate": 0.0231,
+          "abs_gap": 0.3235
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 312,
+          "mean_pred": 0.4462,
+          "empirical_rate": 0.0224,
+          "abs_gap": 0.4237
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 260,
+          "mean_pred": 0.5464,
+          "empirical_rate": 0.0423,
+          "abs_gap": 0.5041
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 192,
+          "mean_pred": 0.6457,
+          "empirical_rate": 0.0469,
+          "abs_gap": 0.5989
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 223,
+          "mean_pred": 0.7498,
+          "empirical_rate": 0.0717,
+          "abs_gap": 0.6781
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 246,
+          "mean_pred": 0.8499,
+          "empirical_rate": 0.1667,
+          "abs_gap": 0.6832
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 2273,
+          "mean_pred": 0.9905,
+          "empirical_rate": 0.8781,
+          "abs_gap": 0.1124
+        }
+      ],
+      "near_80_bucket": {
+        "range": [
+          0.7,
+          0.9
+        ],
+        "count": 469,
+        "mean_pred": 0.8023,
+        "empirical_rate": 0.1215
+      }
+    },
+    "calibrated": {
+      "brier_score": 0.000508,
+      "ece": 9.6e-05,
+      "bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 553038,
+          "mean_pred": 0.0002,
+          "empirical_rate": 0.0002,
+          "abs_gap": 0.0
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 292,
+          "mean_pred": 0.143,
+          "empirical_rate": 0.1096,
+          "abs_gap": 0.0334
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 133,
+          "mean_pred": 0.245,
+          "empirical_rate": 0.1955,
+          "abs_gap": 0.0495
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 93,
+          "mean_pred": 0.3515,
+          "empirical_rate": 0.3118,
+          "abs_gap": 0.0397
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 86,
+          "mean_pred": 0.4478,
+          "empirical_rate": 0.3488,
+          "abs_gap": 0.099
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 68,
+          "mean_pred": 0.5469,
+          "empirical_rate": 0.5294,
+          "abs_gap": 0.0174
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 73,
+          "mean_pred": 0.6425,
+          "empirical_rate": 0.5479,
+          "abs_gap": 0.0946
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 97,
+          "mean_pred": 0.7532,
+          "empirical_rate": 0.6598,
+          "abs_gap": 0.0934
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 148,
+          "mean_pred": 0.8515,
+          "empirical_rate": 0.8311,
+          "abs_gap": 0.0204
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 1691,
+          "mean_pred": 0.9851,
+          "empirical_rate": 0.9876,
+          "abs_gap": 0.0025
+        }
+      ],
+      "near_80_bucket": {
+        "range": [
+          0.7,
+          0.9
+        ],
+        "count": 245,
+        "mean_pred": 0.8126,
+        "empirical_rate": 0.7633
+      }
+    }
+  },
+  "test_money_impact": {
+    "total_fraud_value": 1133324.68,
+    "total_genuine_value": 37429578.43,
+    "fraud_value_caught_block": 1045989.85,
+    "fraud_value_caught_block_share": 0.9229,
+    "fraud_value_caught_flagged": 1094890.39,
+    "fraud_value_caught_flagged_share": 0.9661,
+    "fraud_value_missed": 38434.29,
+    "fraud_value_missed_share": 0.0339,
+    "genuine_value_wrongly_blocked": 39289.15,
+    "genuine_value_wrongly_reviewed": 96587.81,
+    "genuine_value_wrongly_flagged_total": 135876.96,
+    "genuine_value_wrongly_flagged_share": 0.00363
+  },
+  "error_analysis": {
+    "missed_fraud_fn": {
+      "count": 153,
+      "total_amount": 38434.29,
+      "median_amount": 52.12,
+      "mean_amount": 251.2,
+      "night_share": 0.4902,
+      "zero_1h_velocity_share": 0.8497,
+      "top_categories": {
+        "food_dining": 21,
+        "travel": 19,
+        "personal_care": 18,
+        "home": 14,
+        "kids_pets": 14
+      },
+      "amount_buckets": {
+        "<$50": 73,
+        "$250-$1000": 38,
+        "$50-$250": 36,
+        ">=$1000": 6
+      },
+      "distance_buckets": {
+        "25-100km": 105,
+        ">=100km": 37,
+        "<25km": 11
+      },
+      "channels": {
+        "pos": 129,
+        "online": 24
+      }
+    },
+    "false_alarm_flagged_fp": {
+      "count": 264,
+      "total_amount": 135876.96,
+      "median_amount": 270.0,
+      "mean_amount": 514.69,
+      "night_share": 0.6553,
+      "zero_1h_velocity_share": 0.8598,
+      "top_categories": {
+        "misc_net": 45,
+        "shopping_net": 43,
+        "kids_pets": 26,
+        "personal_care": 26,
+        "shopping_pos": 22
+      },
+      "amount_buckets": {
+        "<$50": 110,
+        "$250-$1000": 100,
+        ">=$1000": 38,
+        "$50-$250": 16
+      },
+      "distance_buckets": {
+        "25-100km": 200,
+        ">=100km": 55,
+        "<25km": 9
+      },
+      "channels": {
+        "pos": 164,
+        "online": 100
+      }
+    },
+    "false_alarm_block_fp": {
+      "count": 62,
+      "total_amount": 39289.15,
+      "median_amount": 662.25,
+      "mean_amount": 633.7,
+      "night_share": 0.7419,
+      "zero_1h_velocity_share": 0.8387,
+      "top_categories": {
+        "misc_net": 15,
+        "shopping_net": 12,
+        "personal_care": 7,
+        "shopping_pos": 7,
+        "grocery_pos": 5
+      },
+      "amount_buckets": {
+        "$250-$1000": 28,
+        "<$50": 19,
+        ">=$1000": 14,
+        "$50-$250": 1
+      },
+      "distance_buckets": {
+        "25-100km": 50,
+        ">=100km": 10,
+        "<25km": 2
+      },
+      "channels": {
+        "pos": 33,
+        "online": 29
+      }
+    }
+  },
+  "comparison": [
+    {
+      "algorithm": "xgboost",
+      "label": "XGBoost (depth=7, lr=0.06)",
+      "is_winner": true,
+      "threshold": 0.85,
+      "precision": 0.8829,
+      "recall": 0.9504,
+      "f1": 0.9154,
+      "pr_auc": 0.9758,
+      "roc_auc": 0.9997,
+      "confusion_matrix": {
+        "tn": 128872,
+        "fp": 89,
+        "fn": 35,
+        "tp": 671
+      }
+    },
+    {
+      "algorithm": "random_forest",
+      "label": "Random Forest (depth=16)",
+      "is_winner": false,
+      "threshold": 0.55,
+      "precision": 0.9225,
+      "recall": 0.8598,
+      "f1": 0.89,
+      "pr_auc": 0.9419,
+      "roc_auc": 0.9984,
+      "confusion_matrix": {
+        "tn": 128910,
+        "fp": 51,
+        "fn": 99,
+        "tp": 607
+      }
+    },
+    {
+      "algorithm": "logistic_regression",
+      "label": "Logistic Regression (C=0.5)",
+      "is_winner": false,
+      "threshold": 0.85,
+      "precision": 0.3364,
+      "recall": 0.8229,
+      "f1": 0.4776,
+      "pr_auc": 0.4275,
+      "roc_auc": 0.9852,
+      "confusion_matrix": {
+        "tn": 127815,
+        "fp": 1146,
+        "fn": 125,
+        "tp": 581
+      }
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "category",
+      "importance": 0.4034
+    },
+    {
+      "feature": "amount",
+      "importance": 0.1607
+    },
+    {
+      "feature": "is_night",
+      "importance": 0.1291
+    },
+    {
+      "feature": "spend_24h",
+      "importance": 0.1135
+    },
+    {
+      "feature": "amt_to_avg_ratio",
+      "importance": 0.0735
+    },
+    {
+      "feature": "tx_count_24h",
+      "importance": 0.026
+    },
+    {
+      "feature": "channel",
+      "importance": 0.023
+    },
+    {
+      "feature": "spend_1h",
+      "importance": 0.0219
+    },
+    {
+      "feature": "card_past_avg_amt",
+      "importance": 0.0163
+    },
+    {
+      "feature": "hour",
+      "importance": 0.0137
+    },
+    {
+      "feature": "customer_age",
+      "importance": 0.0071
+    },
+    {
+      "feature": "tx_count_1h",
+      "importance": 0.0064
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.0029
+    },
+    {
+      "feature": "distance_km",
+      "importance": 0.0026
+    }
+  ],
+  "fallback_avg_amount": 47.45,
+  "artifact_path": "ml/artifacts/card/model.joblib",
+  "replay_path": "ml/artifacts/card/replay_sample.csv",
+  "config": {}
+}

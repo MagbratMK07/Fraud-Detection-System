@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — FraudShield Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :where(body) { background-color: #F8FAFC; color: #0F172A; }
+    :where(body > header > p, body > section > p) { color: #475569; }
+  </style>
+</head>
+<body class="p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-gutter-xl">
+    <h1 class="font-headline text-headline-lg mb-gutter-xs">Table</h1>
+    <p class="font-body text-body-md">
+      High-density analytical tables with tabular numerals and crisp row dividers for live event feeds and category breakdowns.
+    </p>
+  </header>
+
+  <section class="mb-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-2xs">compact (Live Event Feed)</h2>
+    <p class="font-body text-body-sm mb-gutter-md">
+      Dense 8px vertical row padding designed to display 12+ real-time events above the fold.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-compact -->
+      <div
+        data-component-id="table-compact"
+        data-component-type="table"
+        data-component-variant="compact"
+        class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Time</span>
+              </th>
+              <th scope="col" class="px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Domain</span>
+              </th>
+              <th scope="col" class="px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Masked Entity ID</span>
+              </th>
+              <th scope="col" class="px-gutter-sm py-gutter-xs text-right">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">ML + Rule Score</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <td class="px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:22:08</span>
+              </td>
+              <td class="px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Payment &amp; Card</span>
+              </td>
+              <td class="px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">CARD •••• 4821</span>
+              </td>
+              <td class="px-gutter-sm py-gutter-xs text-right">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.94</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

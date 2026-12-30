@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FraudShield — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-lg">
+    <!-- Top Utility Bar -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-sm bg-accent text-on-accent flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield_lock</span>
+        </div>
+        <div class="flex items-baseline gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">FraudShield</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Risk Operations Console</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: badge-status -->
+        <span
+          data-component-id="badge-status"
+          data-component-type="badge"
+          data-component-variant="status"
+          role="status"
+          class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant"
+        >
+          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">science</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Simulated Data</span>
+        </span>
+
+        <!-- COMPONENT: button-icon -->
+        <button
+          id="theme-toggle"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Toggle dark and light theme"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <span id="theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Sign-In Card -->
+    <main class="flex-1 flex items-center justify-center py-gutter-xl">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="w-full max-w-md p-gutter-xl rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg"
+      >
+        <header class="flex flex-col gap-gutter-2xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Sign in to FraudShield</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Internal AI-based multi-domain fraud detection and triage console.
+          </p>
+        </header>
+
+        <!-- Role Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Operational Role</span>
+          <div class="grid grid-cols-2 gap-gutter-xs p-gutter-2xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant" role="radiogroup" aria-label="Select operational role">
+            <button
+              type="button"
+              data-role-btn="analyst"
+              aria-checked="true"
+              role="radio"
+              class="flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-accent text-on-accent font-body text-label-lg transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_search</span>
+              <span data-design-text-token="label-lg">Analyst</span>
+            </button>
+            <button
+              type="button"
+              data-role-btn="admin"
+              aria-checked="false"
+              role="radio"
+              class="flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg">Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Credentials Form -->
+        <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-2xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Username</span>
+            <input
+              id="username-input"
+              type="text"
+              value="a.sharma@fraudshield.internal"
+              placeholder="e.g. a.sharma@fraudshield.internal"
+              autocomplete="username"
+              class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent"
+            >
+          </label>
+
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-2xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+              <input
+                id="password-input"
+                type="password"
+                value="••••••••••••"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                class="w-full pl-9 pr-10 py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent"
+              >
+              <button
+                id="toggle-password"
+                type="button"
+                aria-label="Show password"
+                class="absolute right-2.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
+              >
+                <span id="password-eye" class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- COMPONENT: button-primary -->
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-accent text-on-accent font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <span data-design-text-token="label-lg">Sign in to Console</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Simulated Data Notice -->
+        <footer class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-start gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            <strong class="font-medium text-light-on-surface dark:text-dark-on-surface">Running on Simulated Data:</strong> All transaction streams, risk scores, and entity IDs in this workspace are synthetic replay datasets for analyst evaluation.
+          </p>
+        </footer>
+      </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md">
+      <span data-design-text-token="label-md" class="font-label text-label-md">FraudShield v2.4 · Multi-Domain Risk Engine</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ENV: SANDBOX-SIM-01 · 5 DOMAINS ACTIVE</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      themeBtn.addEventListener('click', function () {
+        var isDark = html.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      var roleBtns = document.querySelectorAll('[data-role-btn]');
+      var usernameInput = document.getElementById('username-input');
+      roleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var role = btn.getAttribute('data-role-btn');
+          roleBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            if (active) {
+              b.className = 'flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-accent text-on-accent font-body text-label-lg transition-colors duration-state-change';
+            } else {
+              b.className = 'flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-label-lg transition-colors duration-state-change';
+            }
+          });
+          usernameInput.value = role === 'admin' ? 'r.patel.admin@fraudshield.internal' : 'a.sharma@fraudshield.internal';
+        });
+      });
+
+      var pwInput = document.getElementById('password-input');
+      var pwBtn = document.getElementById('toggle-password');
+      var pwEye = document.getElementById('password-eye');
+      pwBtn.addEventListener('click', function () {
+        var isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        pwEye.textContent = isPw ? 'visibility_off' : 'visibility';
+        pwBtn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+      });
+    })();
+  </script>
+</body>
+</html>

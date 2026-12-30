@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FraudShield — Alerts Queue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Collapsible Left Sidebar -->
+    <aside id="sidebar" class="min-h-screen w-60 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between transition-colors duration-state-change">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-14 px-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-xs overflow-hidden">
+            <div class="w-6 h-6 rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield_lock</span>
+            </div>
+            <span data-sidebar-label data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">FraudShield</span>
+          </div>
+          <button
+            id="sidebar-toggle"
+            type="button"
+            aria-label="Collapse sidebar"
+            class="p-gutter-2xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
+          >
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Console navigation" class="py-gutter-xs pr-gutter-xs flex flex-col gap-gutter-2xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-r-sm border-l-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#live-monitor" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-r-sm border-l-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sensors</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Live Monitor</span>
+          </a>
+          <a href="#alerts-queue" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-r-sm border-l-2 border-accent bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">notifications_active</span>
+              <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Alerts Queue</span>
+            </div>
+            <span id="sidebar-queue-count" data-sidebar-label data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-2xs rounded-xs bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface tabular-nums">24</span>
+          </a>
+          <a href="#check-event" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-r-sm border-l-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">fact_check</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Check Event</span>
+          </a>
+          <a href="#csv-upload" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-r-sm border-l-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">upload_file</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">CSV Upload</span>
+          </a>
+          <a href="#history" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-r-sm border-l-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">history</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">History</span>
+          </a>
+          <a href="#model-performance" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-r-sm border-l-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">model_training</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Model Performance</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-r-sm border-l-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-2xs">
+        <span data-sidebar-label data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rule Engine v4.12 · ML v3.8</span>
+        <span data-sidebar-label data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Simulated Data Active</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Sticky Top Utility Bar -->
+      <header class="sticky top-0 z-20 h-14 px-gutter-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <!-- Flat Underline Domain Tabs -->
+        <div class="flex items-center gap-gutter-md h-full overflow-x-auto" role="tablist" aria-label="Fraud domain filter">
+          <button type="button" role="tab" aria-selected="true" data-domain-tab="all" class="h-full inline-flex items-center border-b-2 border-accent text-light-on-surface dark:text-dark-on-surface font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">All Domains</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-domain-tab="card" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Card</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-domain-tab="upi" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Bank Transfer/UPI</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-domain-tab="ecom" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">E-commerce</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-domain-tab="ato" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Account Takeover</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-domain-tab="custom" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Custom</span>
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Global Cmd+K Trigger -->
+          <button
+            id="cmdk-trigger"
+            type="button"
+            aria-label="Open command palette"
+            class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-2xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
+          >
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">search</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Search or jump...</span>
+            <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-2xs rounded-xs bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">⌘K</kbd>
+          </button>
+
+          <select aria-label="Time range" class="px-gutter-sm py-gutter-2xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md focus:border-accent focus:ring-1 focus:ring-accent">
+            <option value="24h" selected>Last 24 Hours</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+          </select>
+
+          <!-- COMPONENT: badge-status -->
+          <span
+            data-component-id="badge-status"
+            data-component-type="badge"
+            data-component-variant="status"
+            role="status"
+            class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant dark:bg-dark-on-surface-variant"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Simulated Data</span>
+          </span>
+
+          <!-- COMPONENT: button-icon -->
+          <button
+            id="theme-toggle"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Toggle dark and light theme"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
+          >
+            <span id="theme-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">light_mode</span>
+          </button>
+
+          <!-- User Role Badge -->
+          <div class="flex items-center gap-gutter-xs pl-gutter-xs border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-7 h-7 rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">AS</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-none">A. Sharma</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Analyst</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Page Header & Queue Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-baseline gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Analyst Alerts Queue</h1>
+            <span id="active-domain-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">24 Unreviewed · All Domains</span>
+          </div>
+
+          <!-- Risk & Status Filters -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Risk Filter -->
+            <div class="inline-flex items-center rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-2xs gap-gutter-2xs" role="group" aria-label="Risk level filter">
+              <button type="button" data-risk-filter="all" class="px-gutter-sm py-gutter-2xs rounded-xs bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+                <span data-design-text-token="label-md">All Flagged</span>
+              </button>
+              <button type="button" data-risk-filter="block" class="px-gutter-sm py-gutter-2xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+                <span data-design-text-token="label-md">Block</span>
+              </button>
+              <button type="button" data-risk-filter="review" class="px-gutter-sm py-gutter-2xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+                <span data-design-text-token="label-md">Review</span>
+              </button>
+            </div>
+
+            <!-- Status Filter -->
+            <div class="inline-flex items-center rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-2xs gap-gutter-2xs" role="group" aria-label="Review status filter">
+              <button type="button" data-status-filter="unreviewed" class="px-gutter-sm py-gutter-2xs rounded-xs bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+                <span data-design-text-token="label-md">Unreviewed</span>
+              </button>
+              <button type="button" data-status-filter="confirmed" class="px-gutter-sm py-gutter-2xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+                <span data-design-text-token="label-md">Confirmed Fraud</span>
+              </button>
+              <button type="button" data-status-filter="safe" class="px-gutter-sm py-gutter-2xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+                <span data-design-text-token="label-md">Marked Safe</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keyboard Triage Hints & Threshold Impact Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Keyboard Triage:</span>
+            <div class="flex items-center gap-gutter-xs">
+              <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">J</kbd>
+              <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">K</kbd>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Navigate</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">F</kbd>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Confirm Fraud</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">S</kbd>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mark Safe</span>
+            </div>
+          </div>
+          <span id="triage-feedback" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">SLA Target: &lt;12m · Median: 4m 18s</span>
+        </div>
+
+        <!-- Split Analyst Triage Layout -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+          <!-- Left: Dense Prioritized Alert List (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <div
+              data-component-id="table-compact"
+              data-component-type="table"
+              data-component-variant="compact"
+              class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-x-auto"
+            >
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Time</span></th>
+                    <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Domain</span></th>
+                    <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Masked Entity</span></th>
+                    <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Amount / Type</span></th>
+                    <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Score</span></th>
+                    <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Risk</span></th>
+                  </tr>
+                </thead>
+                <tbody id="alerts-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <!-- Selected Row -->
+                  <tr data-alert-id="EVT-90481" class="cursor-pointer border-l-2 border-accent bg-light-surface-container-low dark:bg-dark-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">14:23:54</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Card</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">CARD •••• 4821</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$2,840.00</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.94</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-block" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-block/25 dark:border-dark-block/25 bg-light-block-container dark:bg-dark-block-container text-light-on-block-container dark:text-dark-on-block-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Block</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-alert-id="EVT-90479" class="cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:22:41</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">ATO / Login</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">USR-98412</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MFA Reset</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.91</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-block" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-block/25 dark:border-dark-block/25 bg-light-block-container dark:bg-dark-block-container text-light-on-block-container dark:text-dark-on-block-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Block</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-alert-id="EVT-90474" class="cursor-pointer border-l-2 border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:20:19</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Bank / UPI</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">UPI ••••@okaxis</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$1,420.00</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.88</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-block" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-block/25 dark:border-dark-block/25 bg-light-block-container dark:bg-dark-block-container text-light-on-block-container dark:text-dark-on-block-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Block</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-alert-id="EVT-90468" class="cursor-pointer border-l-2 border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:18:05</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">E-commerce</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">ORD-88412</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$945.50</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.74</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-review" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-review/25 dark:border-dark-review/25 bg-light-review-container dark:bg-dark-review-container text-light-on-review-container dark:text-dark-on-review-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-alert-id="EVT-90462" class="cursor-pointer border-l-2 border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:15:32</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Card</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">CARD •••• 1904</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$680.00</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.71</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-review" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-review/25 dark:border-dark-review/25 bg-light-review-container dark:bg-dark-review-container text-light-on-review-container dark:text-dark-on-review-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-alert-id="EVT-90455" class="cursor-pointer border-l-2 border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:12:48</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Bank / UPI</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">ACCT •••• 7731</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$4,250.00</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.69</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-review" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-review/25 dark:border-dark-review/25 bg-light-review-container dark:bg-dark-review-container text-light-on-review-container dark:text-dark-on-review-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-alert-id="EVT-90449" class="cursor-pointer border-l-2 border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:09:11</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Custom</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">CUS-40192</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$1,180.00</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.66</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-review" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-review/25 dark:border-dark-review/25 bg-light-review-container dark:bg-dark-review-container text-light-on-review-container dark:text-dark-on-review-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-alert-id="EVT-90441" class="cursor-pointer border-l-2 border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:06:04</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">ATO / Login</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">USR-77219</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">New Device</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.64</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-review" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-review/25 dark:border-dark-review/25 bg-light-review-container dark:bg-dark-review-container text-light-on-review-container dark:text-dark-on-review-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-alert-id="EVT-90435" class="cursor-pointer border-l-2 border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:02:51</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">E-commerce</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">ORD-88390</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$1,690.00</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.87</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-block" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-block/25 dark:border-dark-block/25 bg-light-block-container dark:bg-dark-block-container text-light-on-block-container dark:text-dark-on-block-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Block</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-alert-id="EVT-90428" class="cursor-pointer border-l-2 border-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">13:58:22</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Card</span></td>
+                    <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">CARD •••• 6120</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$512.40</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.62</span></td>
+                    <td class="px-gutter-sm py-gutter-xs text-right">
+                      <span data-component-id="badge-review" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-review/25 dark:border-dark-review/25 bg-light-review-container dark:bg-dark-review-container text-light-on-review-container dark:text-dark-on-review-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Queue Pagination Footer -->
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing 1–10 of 24 prioritized alerts</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" class="px-gutter-sm py-gutter-2xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">
+                  <span data-design-text-token="label-md">Previous</span>
+                </button>
+                <button type="button" class="px-gutter-sm py-gutter-2xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">
+                  <span data-design-text-token="label-md">Next</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Selected-Alert Review Inspector Panel (5 cols) -->
+          <aside aria-label="Selected alert review inspector" class="lg:col-span-5 p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <!-- Inspector Header -->
+            <header class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-gutter-2xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span id="insp-id" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">EVT-90481</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">·</span>
+                  <span id="insp-domain" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Payment &amp; Card</span>
+                </div>
+                <h2 id="insp-entity" data-design-text-token="headline-md" class="font-headline text-headline-md font-mono text-light-on-surface dark:text-dark-on-surface tabular-nums">CARD •••• 4821</h2>
+                <span id="insp-channel" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Web Checkout · Frankfurt, DE (Hosting ASN-24940)</span>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-2xs">
+                <span data-component-id="badge-block" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-xs py-gutter-2xs rounded-xs border border-light-block/25 dark:border-dark-block/25 bg-light-block-container dark:bg-dark-block-container text-light-on-block-container dark:text-dark-on-block-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Block</span>
+                </span>
+                <span id="insp-amount" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">$2,840.00</span>
+              </div>
+            </header>
+
+            <!-- ML Probability vs Rule Score Breakdown -->
+            <section class="flex flex-col gap-gutter-sm p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Combined Risk Score</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-block dark:text-dark-block tabular-nums">0.94</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-2xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ML Probability (70%)</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.92</span>
+                  </div>
+                  <div class="h-2 w-full rounded-full bg-light-surface-container dark:bg-dark-surface-container-high overflow-hidden">
+                    <div class="h-full bg-accent" style="width: 92%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-2xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rule Score (30%)</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0.98</span>
+                  </div>
+                  <div class="h-2 w-full rounded-full bg-light-surface-container dark:bg-dark-surface-container-high overflow-hidden">
+                    <div class="h-full bg-light-block dark:bg-dark-block" style="width: 98%"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Ranked Top Reasons -->
+            <section class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Ranked Top Reasons</h3>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li class="flex items-center justify-between gap-gutter-sm p-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="flex flex-col gap-gutter-2xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Impossible travel: 4,820 km in 38 min</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RULE_GEO_VELOCITY_02</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-block dark:text-dark-block tabular-nums">+0.38</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm p-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="flex flex-col gap-gutter-2xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Amount 6.4x above 30-day card average</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ML_SHAP · amt_ratio_30d</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-block dark:text-dark-block tabular-nums">+0.29</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm p-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="flex flex-col gap-gutter-2xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Hosting ASN-24940 exit node mismatch</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RULE_ASN_HOSTING_07</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-review dark:text-dark-review tabular-nums">+0.18</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Analyst Notes -->
+            <label class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Analyst Notes</span>
+              <textarea
+                rows="3"
+                placeholder="Record verification outcome, customer callback reference, or rule override rationale..."
+                class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent"
+              >BIN 482104 issued in Mumbai; checkout originated from Frankfurt hosting ASN with no 3DS challenge.</textarea>
+            </label>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <button
+                id="btn-mark-safe"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                type="button"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"
+              >
+                <span data-design-text-token="label-lg">Mark Safe (S)</span>
+              </button>
+              <button
+                id="btn-confirm-fraud"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                type="button"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-accent text-on-accent font-body text-label-lg transition-colors duration-state-change hover:opacity-90"
+              >
+                <span data-design-text-token="label-lg">Confirm Fraud (F)</span>
+              </button>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Cmd+K Command Palette Modal -->
+  <div id="cmdk-modal" hidden class="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-dark-background/70">
+    <div role="dialog" aria-modal="true" aria-label="Command palette" class="w-full max-w-lg rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+        <input id="cmdk-input" type="text" placeholder="Search entity ID (CARD •••• 4821), domain, or screen..." class="w-full bg-transparent border-0 text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:ring-0 placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant" />
+        <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-2xs rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">ESC</kbd>
+      </div>
+      <div class="p-gutter-xs flex flex-col gap-gutter-2xs">
+        <button type="button" data-cmdk-action="confirm" class="w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded-xs text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Confirm Fraud on Selected Alert (F)</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Triage</span>
+        </button>
+        <button type="button" data-cmdk-action="theme" class="w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded-xs text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Toggle Dark / Light Theme</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Action</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      function toggleTheme() {
+        var isDark = html.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      themeBtn.addEventListener('click', toggleTheme);
+
+      var sidebar = document.getElementById('sidebar');
+      var sidebarToggle = document.getElementById('sidebar-toggle');
+      var labels = document.querySelectorAll('[data-sidebar-label]');
+      sidebarToggle.addEventListener('click', function () {
+        var collapsed = sidebar.classList.toggle('w-16');
+        sidebar.classList.toggle('w-60', !collapsed);
+        labels.forEach(function (el) { el.hidden = collapsed; });
+      });
+
+      var domainTabs = document.querySelectorAll('[data-domain-tab]');
+      var activeLabel = document.getElementById('active-domain-label');
+      domainTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          domainTabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            t.className = isSelected
+              ? 'h-full inline-flex items-center border-b-2 border-accent text-light-on-surface dark:text-dark-on-surface font-label text-label-md whitespace-nowrap'
+              : 'h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md whitespace-nowrap';
+          });
+          activeLabel.textContent = '24 Unreviewed · ' + tab.textContent.trim();
+        });
+      });
+
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#alerts-tbody tr'));
+      var selectedIdx = 0;
+      var triageFeedback = document.getElementById('triage-feedback');
+
+      function selectRow(idx) {
+        if (idx < 0 || idx >= rows.length) return;
+        selectedIdx = idx;
+        rows.forEach(function (r, i) {
+          if (i === selectedIdx) {
+            r.classList.remove('border-transparent');
+            r.classList.add('border-accent', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container-high');
+          } else {
+            r.classList.remove('border-accent', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container-high');
+            r.classList.add('border-transparent');
+          }
+        });
+      }
+
+      rows.forEach(function (row, idx) {
+        row.addEventListener('click', function () { selectRow(idx); });
+      });
+
+      function recordDecision(label) {
+        var id = rows[selectedIdx] ? rows[selectedIdx].getAttribute('data-alert-id') : 'EVT-90481';
+        triageFeedback.textContent = id + ' marked ' + label + ' · Next alert selected';
+        if (selectedIdx < rows.length - 1) selectRow(selectedIdx + 1);
+      }
+
+      document.getElementById('btn-confirm-fraud').addEventListener('click', function () { recordDecision('Confirmed Fraud'); });
+      document.getElementById('btn-mark-safe').addEventListener('click', function () { recordDecision('Marked Safe'); });
+
+      var cmdkModal = document.getElementById('cmdk-modal');
+      var cmdkInput = document.getElementById('cmdk-input');
+      document.getElementById('cmdk-trigger').addEventListener('click', function () {
+        cmdkModal.hidden = false;
+        cmdkInput.focus();
+      });
+      cmdkModal.addEventListener('click', function (e) {
+        if (e.target === cmdkModal) cmdkModal.hidden = true;
+      });
+      document.querySelectorAll('[data-cmdk-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var action = btn.getAttribute('data-cmdk-action');
+          if (action === 'theme') toggleTheme();
+          if (action === 'confirm') recordDecision('Confirmed Fraud');
+          cmdkModal.hidden = true;
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          cmdkModal.hidden = !cmdkModal.hidden;
+          if (!cmdkModal.hidden) cmdkInput.focus();
+          return;
+        }
+        if (e.key === 'Escape') { cmdkModal.hidden = true; return; }
+        if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT')) return;
+        var k = e.key.toLowerCase();
+        if (k === 'j') selectRow(selectedIdx + 1);
+        else if (k === 'k') selectRow(selectedIdx - 1);
+        else if (k === 'f') recordDecision('Confirmed Fraud');
+        else if (k === 's') recordDecision('Marked Safe');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "fraud_domain": "account_takeover",
+  "scoring_mode": "rules_only",
+  "score_label": "rule score",
+  "version": "rules-account_takeover-v1.0.0",
+  "additive_formula": "rule score = min(1.0, sum(triggered rule risk_boost weights))",
+  "rationale": "Dataset audit showed login_anomaly_dataset.csv encodes anomaly==1 deterministically via (vpn_used | new_device | login_success==0 | failed_attempts>=3) with 0 mismatches; running transparently as explicit additive rules (labelled 'rule score') rather than ML. VPN use alone contributes 0.15 (< 0.25 Review threshold), so solo VPN logins do not trigger Review.",
+  "rule_weights": [
+    {
+      "rule_id": "vpn_login",
+      "condition": "vpn_used == 1 (known device)",
+      "weight": 0.15
+    },
+    {
+      "rule_id": "new_device_login",
+      "condition": "new_device == 1 (no VPN)",
+      "weight": 0.25
+    },
+    {
+      "rule_id": "vpn_new_device",
+      "condition": "vpn_used == 1 AND new_device == 1",
+      "weight": 0.4
+    },
+    {
+      "rule_id": "credential_stuffing_attempts",
+      "condition": "failed_attempts >= 4 / >= 6",
+      "weight": "0.25 / 0.35"
+    },
+    {
+      "rule_id": "failed_auth_lockout_risk",
+      "condition": "login_success == 0 AND failed_attempts >= 3",
+      "weight": 0.2
+    },
+    {
+      "rule_id": "geo_country_shift",
+      "condition": "country changed since last login",
+      "weight": 0.25
+    },
+    {
+      "rule_id": "velocity_burst_1h",
+      "condition": ">= 4 login attempts in past 1h",
+      "weight": 0.25
+    }
+  ],
+  "review_threshold": 0.25,
+  "block_threshold": 0.55
+}
